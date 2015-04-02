@@ -1,0 +1,54 @@
+# Possible certificate issues
+
+The following issues are defined (these are shown in the ssl server logs as CTX ERROR).
+
+[width="100%",options="header"]
+|=================================
+| Code | Code meaning | Code description 
+| 0 | ok | the operation was successful. 
+| 2 | unable to get issuer certificate | the issuer certificate could not be found: this occurs if the issuer certificate of an untrusted certificate cannot be found. 
+| 3 | unable to get certificate CRL | the CRL of a certificate could not be found. 
+| 4 | unable to decrypt certificate's signature | the certificate signature could not be decrypted. This means that the actual signature value could not be determined rather than it not matching the expected value, this is only meaningful for RSA keys. 
+| 5 | unable to decrypt CRL's signature | the CRL signature could not be decrypted: this means that the actual signature value could not be determined rather than it not matching the expected value. Unused. 
+| 6 | unable to decode issuer public key | the public key in the certificate SubjectPublicKeyInfo could not be read. 
+| 7 | certificate signature failure | the signature of the certificate is invalid. 
+| 8 | CRL signature failure | the signature of the certificate is invalid. 
+| 9 | certificate is not yet valid | the certificate is not yet valid: the notBefore date is after the current time. 
+| 10 | certificate has expired | the certificate has expired: that is the notAfter date is before the current time. 
+| 11 | CRL is not yet valid | the CRL is not yet valid. 
+| 12 | CRL has expired | the CRL has expired. 
+| 13 | format error in certificate's notBefore field | the certificate notBefore field contains an invalid time. 
+| 14 | format error in certificate's notAfter field | the certificate notAfter field contains an invalid time. 
+| 15 | format error in CRL's lastUpdate field | the CRL lastUpdate field contains an invalid time. 
+| 16 | format error in CRL's nextUpdate field | the CRL nextUpdate field contains an invalid time. 
+| 17 | out of memory | an error occurred trying to allocate memory. This should never happen. 
+| 18 | self signed certificate | the passed certificate is self signed and the same certificate cannot be found in the list of trusted certificates. 
+| 19 | self signed certificate in certificate chain | the certificate chain could be built up using the untrusted certificates but the root could not be found locally. 
+| 20 | unable to get local issuer certificate | the issuer certificate of a locally looked up certificate could not be found. This normally means the list of trusted certificates is not complete. 
+| 21 | unable to verify the first certificate | no signatures could be verified because the chain contains only one certificate and it is not self signed. 
+| 22 | certificate chain too long | the certificate chain length is greater than the supplied maximum depth. Unused. 
+| 23 | certificate revoked | the certificate has been revoked. 
+| 24 | invalid CA certificate | a CA certificate is invalid. Either it is not a CA or its extensions are not consistent with the supplied purpose. 
+| 25 | path length constraint exceeded | the basicConstraints pathlength parameter has been exceeded. 
+| 26 | unsupported certificate purpose | the supplied certificate cannot be used for the specified purpose. 
+| 27 | certificate not trusted | the root CA is not marked as trusted for the specified purpose. 
+| 28 | certificate rejected | the root CA is marked to reject the specified purpose. 
+| 29 | subject issuer mismatch | the current candidate issuer certificate was rejected because its subject name did not match the issuer name of the current certificate. This is only set if issuer check debugging is enabled it is used for status notification and is not in itself an error. 
+| 30 | authority and subject key identifier mismatch | the current candidate issuer certificate was rejected because its subject key identifier was present and did not match the authority key identifier current certificate. This is only set if issuer check debugging is enabled it is used for status notification and is not in itself an error. 
+| 31 | authority and issuer serial number mismatch | the current candidate issuer certificate was rejected because its issuer name and serial number was present and did not match the authority key identifier of the current certificate. This is only set if issuer check debugging is enabled it is used for status notification and is not in itself an error. 
+| 31 | authority and issuer serial number mismatch | X509_V_ERR_KEYUSAGE_NO_CERTSIGN:key usage does not include certificate signing 
+| 31 | authority and issuer serial number mismatch | the current candidate issuer certificate was rejected because its keyUsage extension does not permit certificate signing. This is only set if issuer check debugging is enabled it is used for status notification and is not in itself an error. 
+| 41 | invalid or inconsistent certificate extension | A certificate extension had an invalid value (for example an incorrect encoding) or some value inconsistent with other extensions. 
+| 42 | invalid or inconsistent certificate policy extension | A certificate policies extension had an invalid value (for example an incorrect encoding) or some value inconsistent with other extensions. This error only occurs if policy processing is enabled. 
+| 43 | no explicit policy | The verification flags were set to require and explicit policy but none was present. 
+| 44 | Different CRL scope | The only CRLs that could be found did not match the scope of the certificate. 
+| 45 | Unsupported extension feature | Some feature of a certificate extension is not supported. Unused. 
+| 47 | permitted subtree violation | A name constraint violation occurred in the permitted subtrees. 
+| 48 | excluded subtree violation | A name constraint violation occurred in the excluded subtrees. 
+| 49 | name constraints minimum and maximum not supported | A certificate name constraints extension included a minimum or maximum field: this is not supported. 
+| 51 | unsupported name constraint type | An unsupported name constraint type was encountered. OpenSSL currently only supports directory name, DNS name, email and URI types. 
+| 52 | unsupported or invalid name constraint syntax | The format of the name constraint is not recognised: for example an email address format of a form not mentioned in RFC3280. This could be caused by a garbage extension or some new feature not currently supported. 
+| 54 | CRL path validation error | An error occurred when attempting to verify the CRL path. This error can only happen if extended CRL checking is enabled. 
+| 50 | application verification failure | an application specific error. This will never be returned unless explicitly set by an application. 
+|=================================
+Source: https://www.openssl.org/docs/crypto/X509_STORE_CTX_get_error.html#ERROR-CODES
