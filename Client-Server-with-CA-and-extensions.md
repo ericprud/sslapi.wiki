@@ -152,3 +152,46 @@ Run a client
 
      cp private/client.pem client.pem
      curl -k --cert client.crt --key client.pem https://localhost:4242/SSLAPI
+
+# Handle custom extensions (read/write access)
+
+Custom extensions can be added to the client certificate when signing them with the CA certificate. This can be done in 2 steps.
+
+## Openssl.conf
+
+Add the following lines to the bottom of openssl.conf. **IMPORTANT NOTE: 1.2.3.4 is a placeholder oid, in an actual production system an official OID should be requested!**
+
+	[ v3_read ]
+	basicConstraints            = CA:FALSE
+	subjectKeyIdentifier        = hash
+	# Rights 
+	1.2.3.4=ASN1:UTF8String:READ
+	 
+	[ v3_write ]
+	basicConstraints            = CA:FALSE
+	subjectKeyIdentifier        = hash
+	# Rights
+	1.2.3.4=ASN1:UTF8String:WRITE
+
+## Create a client certificate with read access
+
+Access rights are configured when signing the incoming client CSR. An example of this:
+
+    # Create a new client CSR
+    openssl req -new -nodes -out client2.csr -keyout private/client2.pem -days 3650 -config ./openssl.conf
+
+The CSR should be signed and a new extension should be added. -extensions v3_read should be added for read rights, v3_write for write rights.
+
+    # Generate a certificate with read rights
+    openssl ca -out client2.crt -days 3650 -config ./openssl.conf -extensions v3_read -infiles client2.csr
+
+Test this setup:
+
+    # Start the server
+    server.exe --serve https://localhost:4242/SSLAPI
+     
+    # Start an openssl s_client to verify initially
+    openssl s_client -showcerts -connect localhost:4242 -CAfile cacert.pem -key client2.pem -cert client2.crt
+     
+    # If the server gives output "Extension 1.2.3.4 has value READ", test the actual client
+    client.exe --service https://localhost:4242/SSLAPI client2.crt client2.pem test ca.crt dh512.pem
