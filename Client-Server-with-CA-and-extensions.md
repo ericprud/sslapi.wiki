@@ -6,7 +6,6 @@ Create 2 directories
 
 Create certificate db
 
-    cd private
     # create serial
     echo 100001 >serial
     # create index file
